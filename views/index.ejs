@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+</head>
+<body>
+    <h1>Welcome to the Book Borrowing System</h1>
+    <p>Use the navigation to explore the system.</p>
+
+    <% users.forEach(user => { %> 
+        <li><%= user.name %></li>
+    <% }) %>
+
+    <button id="add-user" onclick="addUser()">Add user</button>
+
+    <script>
+        function addUser() {
+            console.log("Adding user...");
+        }
+        
+        fetch("http://localhost:8080/users", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ name: "Alice" })
+        })
+    </script>
+</body>
+</html>
